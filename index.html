@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Nilai Angka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .results.show {
+            display: grid;
+        }
+
+        .result-box {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .result-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 8px;
+        }
+
+        .result-box p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .angka-item {
+            background: #e8f5e9;
+            padding: 5px 10px;
+            margin: 5px 5px 5px 0;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .keterangan {
+            color: #888;
+            font-size: 14px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Form Input Nilai Angka</h1>
+        
+        <div class="form-group">
+            <label>Masukkan Nilai Angka:</label>
+            <input type="number" id="nilaiAngka" placeholder="Masukkan angka" min="1">
+        </div>
+        <button onclick="prosesNilai()">Proses</button>
+
+        <div class="results" id="results">
+            <div class="result-box full-width">
+                <h3>1. Hasil Pengulangan Angka (Menggunakan FOR)</h3>
+                <p id="hasilPengulangan"></p>
+                <p class="keterangan">Menampilkan semua angka dari 1 sampai angka yang diinput</p>
+            </div>
+            
+            <div class="result-box">
+                <h3>2. Angka Habis Dibagi 3 (Menggunakan WHILE)</h3>
+                <p id="hasilTI"></p>
+                <p class="keterangan">Angka-angka yang jika dibagi 3 hasilnya bulat (tanpa sisa)</p>
+            </div>
+            
+            <div class="result-box">
+                <h3>3. Angka Habis Dibagi 5 (Menggunakan FOR)</h3>
+                <p id="hasilUnindra"></p>
+                <p class="keterangan">Angka-angka yang jika dibagi 5 hasilnya bulat (tanpa sisa)</p>
+            </div>
+
+            <div class="result-box full-width">
+                <h3>4. Angka Habis Dibagi 15 (Menggunakan WHILE)</h3>
+                <p id="hasilWEB"></p>
+                <p class="keterangan">Angka-angka yang jika dibagi 15 hasilnya bulat (tanpa sisa)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function prosesNilai() {
+            const nilai = parseInt(document.getElementById('nilaiAngka').value);
+            
+            if (isNaN(nilai) || nilai < 1) {
+                alert('Mohon masukkan nilai angka yang valid!');
+                return;
+            }
+
+            // Tampilkan section results
+            document.getElementById('results').classList.add('show');
+
+            // 1. Hasil pengulangan angka (FOR)
+            let hasilPengulangan = '';
+            for (let i = 1; i <= nilai; i++) {
+                hasilPengulangan += `<span class="angka-item">${i}</span>`;
+            }
+            document.getElementById('hasilPengulangan').innerHTML = hasilPengulangan;
+
+            // 2. Angka habis dibagi 3 - Tulisan "TI" (WHILE)
+            let hasilTI = '';
+            let counterTI = 1;
+            let jumlahTI = 0;
+            while (counterTI <= nilai) {
+                if (counterTI % 3 === 0) {
+                    hasilTI += `<span class="angka-item">${counterTI} → TI</span>`;
+                    jumlahTI++;
+                }
+                counterTI++;
+            }
+            if (jumlahTI === 0) {
+                hasilTI = '<span style="color: #999;">Tidak ada angka yang habis dibagi 3</span>';
+            } else {
+                hasilTI += `<br><br><strong>Total: ${jumlahTI} angka</strong>`;
+            }
+            document.getElementById('hasilTI').innerHTML = hasilTI;
+
+            // 3. Angka habis dibagi 5 - Tulisan "Unindra" (FOR)
+            let hasilUnindra = '';
+            let jumlahUnindra = 0;
+            for (let i = 1; i <= nilai; i++) {
+                if (i % 5 === 0) {
+                    hasilUnindra += `<span class="angka-item">${i} → Unindra</span>`;
+                    jumlahUnindra++;
+                }
+            }
+            if (jumlahUnindra === 0) {
+                hasilUnindra = '<span style="color: #999;">Tidak ada angka yang habis dibagi 5</span>';
+            } else {
+                hasilUnindra += `<br><br><strong>Total: ${jumlahUnindra} angka</strong>`;
+            }
+            document.getElementById('hasilUnindra').innerHTML = hasilUnindra;
+
+            // 4. Angka habis dibagi 15 - Tulisan "WEB" (WHILE)
+            let hasilWEB = '';
+            let counterWEB = 1;
+            let jumlahWEB = 0;
+            while (counterWEB <= nilai) {
+                if (counterWEB % 15 === 0) {
+                    hasilWEB += `<span class="angka-item">${counterWEB} → WEB</span>`;
+                    jumlahWEB++;
+                }
+                counterWEB++;
+            }
+            if (jumlahWEB === 0) {
+                hasilWEB = '<span style="color: #999;">Tidak ada angka yang habis dibagi 15</span>';
+            } else {
+                hasilWEB += `<br><br><strong>Total: ${jumlahWEB} angka</strong>`;
+            }
+            document.getElementById('hasilWEB').innerHTML = hasilWEB;
+        }
+    </script>
+</body>
+</html>
